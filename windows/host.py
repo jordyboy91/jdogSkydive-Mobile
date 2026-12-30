@@ -34,7 +34,7 @@ def windows_locked():
     user32 = ctypes.WinDLL("user32", use_last_error=True)
     user32.OpenInputDesktop.restype = ctypes.c_void_p
     user32.OpenInputDesktop.argtypes = [ctypes.c_uint, ctypes.c_bool, ctypes.c_uint]
-    desktop = user32.OpenInputDesktop(0, False, 0x0100)
+    desktop = user32.OpenInputDesktop(0, False, 0x0001)
     if not desktop:
         return True
     user32.CloseDesktop.argtypes = [ctypes.c_void_p]
