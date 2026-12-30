@@ -13,6 +13,16 @@ class WindowsHostUnitTests(unittest.TestCase):
             with self.subTest(address=address):
                 self.assertFalse(private_ipv4(address))
 
+    def test_aud_is_removed_before_android_media_codec(self):
+        frame = (
+            b"\x00\x00\x00\x01\x09\xf0"
+            b"\x00\x00\x00\x01\x67\x42"
+            b"\x00\x00\x00\x01\x68\xce"
+            b"\x00\x00\x00\x01\x65\x88"
+        )
+        stripped = H264Capture.strip_aud(frame)
+        self.assertEqual(stripped[:5], b"\x00\x00\x00\x01\x67")
+
     def test_annex_b_parser_finds_three_and_four_byte_prefixes(self):
         stream = (
             b"\x00\x00\x00\x01\x09\xf0"
