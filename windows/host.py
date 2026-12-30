@@ -128,6 +128,7 @@ class ViewerSession:
         self.beacons = {}
         self.last_click_beacon, self.last_motion = 0, 0.0
         self.dragging = False
+        self.drag_until = 0.0
         self.capture = None
 
     def fresh(self, beacon):
@@ -164,7 +165,10 @@ class ViewerSession:
             await self.pointer(msg, beacon)
 
     async def pointer(self, msg, beacon):
-        if not self.host.enable_control or not self.fresh(beacon):
+        if (not self.host.enable_control or not self.fresh(beacon)
+                or self.sequence == 0 or self.acked == 0):
+            if msg.get("action") == "up":
+                self.release_mouse()
             return
         action = "click" if msg.get("type") == "click" else msg.get("action")
         if action == "cancel":
@@ -190,11 +194,18 @@ class ViewerSession:
         elif action == "click":
             pyautogui.click(px, py)
         elif action == "down":
+            if self.dragging:
+                return
             pyautogui.moveTo(px, py, _pause=False)
             pyautogui.mouseDown()
             self.dragging = True
+            self.drag_until = time.monotonic() + 0.55
         elif action == "drag" and self.dragging:
+            if time.monotonic() >= self.drag_until:
+                self.release_mouse()
+                return
             pyautogui.moveTo(px, py, _pause=False)
+            self.drag_until = time.monotonic() + 0.55
         elif action == "up":
             self.release_mouse()
 
@@ -225,6 +236,8 @@ class ViewerSession:
                 if windows_locked() or time.monotonic()-self.pong >= 5:
                     break
                 now = time.monotonic()
+                if self.dragging and now >= self.drag_until:
+                    self.release_mouse()
                 self.beacon += 1
                 self.beacons[self.beacon] = now
                 self.beacons = {k:v for k,v in self.beacons.items() if now-v < 5}
