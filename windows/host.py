@@ -77,6 +77,17 @@ class H264Capture:
             *self.command, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.DEVNULL, creationflags=flags)
 
+    @classmethod
+    def strip_aud(cls, data):
+        """The Android MediaCodec path expects SPS/PPS first, not an AUD NAL."""
+        starts = cls.starts(data)
+        if len(starts) >= 2:
+            pos, prefix = starts[0]
+            nal = pos + prefix
+            if nal < len(data) and (data[nal] & 0x1f) == 9:
+                return data[starts[1][0]:]
+        return data
+
     async def next_access_unit(self):
         while True:
             boundaries = []
@@ -193,6 +204,9 @@ class ViewerSession:
         recovering, last_key = False, 0.0
         while not self.finished.is_set():
             frame, keyframe = await self.capture.next_access_unit()
+            frame = H264Capture.strip_aud(frame)
+            if not frame:
+                continue
             if self.sequence-self.acked >= 4:
                 recovering = True
                 continue
