@@ -17,7 +17,13 @@ MAX_FRAME = 12_000_000
 def private_ipv4(value):
     try:
         ip = ipaddress.ip_address(value)
-        return isinstance(ip, ipaddress.IPv4Address) and ip.is_private and not ip.is_loopback
+        return isinstance(ip, ipaddress.IPv4Address) and any(
+            ip in network for network in (
+                ipaddress.IPv4Network("10.0.0.0/8"),
+                ipaddress.IPv4Network("172.16.0.0/12"),
+                ipaddress.IPv4Network("192.168.0.0/16"),
+            )
+        )
     except ValueError:
         return False
 
@@ -32,6 +38,7 @@ def windows_locked():
     if not desktop:
         return True
     user32.CloseDesktop.argtypes = [ctypes.c_void_p]
+    user32.CloseDesktop.restype = ctypes.c_bool
     user32.CloseDesktop(desktop)
     return False
 
