@@ -1,6 +1,7 @@
 import unittest
 from windows.host import H264Capture, private_ipv4
 
+# Small platform-independent checks for the Windows host protocol helpers.
 class WindowsHostUnitTests(unittest.TestCase):
     def test_private_ipv4_accepts_rfc1918(self):
         for address in ("10.0.0.8", "172.16.4.2", "192.168.1.20"):
