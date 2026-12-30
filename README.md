@@ -116,6 +116,10 @@ cd Skydive-Mobile
 
 The Mac build prints the installer path on the final `Package` line. The debug APK is at `android/app/build/outputs/apk/debug/app-debug.apk`. Switching between the debug and release signing keys requires a fresh installation and pairing.
 
+## Windows host (experimental MVP)
+
+A separate Windows 10/11 host is available in [windows/README.md](windows/README.md). It reuses the Android pairing protocol and supports LAN desktop viewing with optional mouse control. Phone microphone forwarding, Skydive shortcuts, Tailscale remote access and lock-screen support are not implemented yet. The original macOS host and Android app are unchanged.
+
 ## License
 
 Original project code is available under the [MIT License](LICENSE). Third-party components retain their respective licenses. See the [offline viewer notices](shared/login/README.md#third-party-software) and `ThirdPartyNotices.txt` in the Mac app.
