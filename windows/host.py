@@ -165,7 +165,7 @@ class ViewerSession:
             await self.pointer(msg, beacon)
 
     async def pointer(self, msg, beacon):
-        if (not self.host.enable_control or not self.fresh(beacon)
+        if (not self.host.enable_control or windows_locked() or not self.fresh(beacon)
                 or self.sequence == 0 or self.acked == 0):
             if msg.get("action") == "up":
                 self.release_mouse()
