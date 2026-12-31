@@ -1,0 +1,6 @@
+mcp>=1.9,<2
+aiohttp>=3.10,<4
+cryptography>=43,<47
+ifaddr>=0.2,<1
+qrcode>=8,<9
+pyautogui>=0.9.54,<1

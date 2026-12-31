@@ -120,6 +120,12 @@ The Mac build prints the installer path on the final `Package` line. The debug A
 
 A separate Windows 10/11 host is available in [windows/README.md](windows/README.md). It reuses the Android pairing protocol and supports LAN desktop viewing with optional mouse control. Phone microphone forwarding, Skydive shortcuts, Tailscale remote access and lock-screen support are not implemented yet. The original macOS host and Android app are unchanged.
 
+## Renfield voice and AI-agent bridge (experimental)
+
+The Windows host now has an optional local MCP adapter for speech-capable AI clients. See [the connector guide](windows/AGENT-CONNECTORS.md). It exposes read-only desktop status and screenshots by default, with allowlisted PC input actions enabled only when explicitly started with `--enable-control`. The bridge uses local stdio and opens no network listener.
+
+This is the first PC-control slice, not a claim of complete phone control. Android voice transcription and Android Accessibility/Shizuku actions are tracked in [the Renfield roadmap](windows/RENFIELD-ROADMAP.md).
+
 ## License
 
 Original project code is available under the [MIT License](LICENSE). Third-party components retain their respective licenses. See the [offline viewer notices](shared/login/README.md#third-party-software) and `ThirdPartyNotices.txt` in the Mac app.
