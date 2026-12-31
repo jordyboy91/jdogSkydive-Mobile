@@ -134,7 +134,7 @@ def open_allowed_app(name: str) -> str:
 
 
 @mcp.tool()
-def run_voice_intent(transcript: str) -> str | Image:
+def run_voice_intent(transcript: str) -> str:
     """Execute a small deterministic set of spoken commands transcribed by the AI client."""
     if not isinstance(transcript, str) or not transcript.strip() or len(transcript) > 500:
         raise ValueError("Transcript must contain 1 to 500 characters.")
@@ -143,7 +143,7 @@ def run_voice_intent(transcript: str) -> str | Image:
         state = pc_status()
         return f"Windows desktop unlocked: {state['desktop_unlocked']}. Control enabled: {state['control_enabled']}."
     if phrase in {"screenshot", "take a screenshot", "capture screen"}:
-        return capture_screen()
+        return "Run the capture_screen tool to view the desktop screenshot."
     prefixes = ("open ", "launch ", "start ")
     for prefix in prefixes:
         if phrase.startswith(prefix):
