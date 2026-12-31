@@ -83,7 +83,7 @@ def capture_screen() -> Image:
         raise PermissionError("An unlocked Windows desktop is required.")
     output = io.BytesIO()
     pyautogui.screenshot().save(output, format="PNG")
-    return Image(data=output.getvalue(), mimeType="image/png")
+    return Image(data=output.getvalue(), format="png")
 
 
 @mcp.tool()
@@ -134,7 +134,7 @@ def open_allowed_app(name: str) -> str:
 
 
 @mcp.tool()
-def run_voice_intent(transcript: str) -> str:
+def run_voice_intent(transcript: str) -> str | Image:
     """Execute a small deterministic set of spoken commands transcribed by the AI client."""
     if not isinstance(transcript, str) or not transcript.strip() or len(transcript) > 500:
         raise ValueError("Transcript must contain 1 to 500 characters.")
@@ -143,8 +143,7 @@ def run_voice_intent(transcript: str) -> str:
         state = pc_status()
         return f"Windows desktop unlocked: {state['desktop_unlocked']}. Control enabled: {state['control_enabled']}."
     if phrase in {"screenshot", "take a screenshot", "capture screen"}:
-        capture_screen()
-        return "Screenshot captured and returned by the capture_screen tool. Call capture_screen to view it."
+        return capture_screen()
     prefixes = ("open ", "launch ", "start ")
     for prefix in prefixes:
         if phrase.startswith(prefix):
