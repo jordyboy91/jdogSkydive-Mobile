@@ -1,0 +1,32 @@
+name: Renfield Storage Manager Check
+
+on:
+  push:
+    paths:
+      - "tools/renfield-storage-manager/**"
+      - ".github/workflows/renfield-storage-manager-check.yml"
+  pull_request:
+    paths:
+      - "tools/renfield-storage-manager/**"
+      - ".github/workflows/renfield-storage-manager-check.yml"
+
+jobs:
+  powershell-parse:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate PowerShell syntax
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            "tools/renfield-storage-manager/Renfield-SkyDive-Storage-Manager.ps1",
+            [ref]$tokens,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | Format-List
+            exit 1
+          }
+          Write-Host "PowerShell syntax check passed."
