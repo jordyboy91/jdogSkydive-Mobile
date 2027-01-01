@@ -4,7 +4,7 @@ $ErrorActionPreference = "SilentlyContinue"
 $ReportDir = Join-Path $env:USERPROFILE "Documents\Renfield-SkyDive-Reports"
 New-Item -ItemType Directory -Force -Path $ReportDir | Out-Null
 $script:Inventory = @()
-$Protected = @("Windows","Program Files","Program Files (x86)","ProgramData","AppData","$Recycle.Bin","System Volume Information","Recovery",".ssh",".gnupg",".aws",".azure",".git","Renfield","Renfield-Engine","Renfield Forge","DraculaWrath","SkyDive","jdogSkydive-Mobile","Symphony","Development","Android","AndroidStudioProjects")
+$Protected = @("Windows","Program Files","Program Files (x86)","ProgramData","AppData",'$Recycle.Bin',"System Volume Information","Recovery",".ssh",".gnupg",".aws",".azure",".git","Renfield","Renfield-Engine","Renfield Forge","DraculaWrath","SkyDive","jdogSkydive-Mobile","Symphony","Development","Android","AndroidStudioProjects")
 function Header {
   Clear-Host
   Write-Host "============================================" -ForegroundColor DarkCyan
@@ -126,7 +126,7 @@ function Copy-ToTeraBox {
   $log=[Collections.Generic.List[object]]::new()
   foreach ($item in $items) {
     try {
-      $src=$item.FullName; $relative=$src -replace '^[A-Za-z]:\\',''; $target=Join-Path $batch $relative
+      $src=$item.FullName; $drive=$src.Substring(0,1); $relative=$src.Substring(3); $target=Join-Path $batch (Join-Path $drive $relative)
       New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
       Copy-Item -LiteralPath $src -Destination $target -ErrorAction Stop
       $a=(Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash; $b=(Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
